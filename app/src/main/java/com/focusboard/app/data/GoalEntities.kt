@@ -35,7 +35,8 @@ data class GoalEntity(
 )
 data class MilestoneEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val goalId: Long,
+    /** Set properly at insert time; 0 is only a placeholder for builders like SampleData. */
+    val goalId: Long = 0,
     val title: String,
     val isDone: Boolean = false,
     val sortIndex: Int = 0
